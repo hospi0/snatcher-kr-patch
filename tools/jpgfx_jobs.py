@@ -56,6 +56,13 @@ JOBS = [
     # 소지품 메모 家を捜せ!?
     dict(n=362, f=5, box=(6, 15, 42, 32), sel=lambda c: lum(c) < 70, fill='inpaint', font='B9', fg=(8, 8, 8),
          lines=[('집을 뒤져', 23, 19, 9, {'align': 'c', 'track': -2})], view=(0, 0, 64, 48)),
+    # 같은 메모의 다른 묶음 사본(12-10 하스피 스샷 «분명히 한글화한거 아니냐» — 362 만 했었음): 363 f5·364 f15·365 f7
+    dict(n=363, f=5, box=(6, 15, 42, 32), sel=lambda c: lum(c) < 70, fill='inpaint', font='B9', fg=(8, 8, 8),
+         lines=[('집을 뒤져', 23, 19, 9, {'align': 'c', 'track': -2})], view=(0, 0, 64, 48)),
+    dict(n=364, f=15, box=(6, 15, 42, 32), sel=lambda c: lum(c) < 70, fill='inpaint', font='B9', fg=(8, 8, 8),
+         lines=[('집을 뒤져', 23, 19, 9, {'align': 'c', 'track': -2})], view=(0, 0, 64, 48)),
+    dict(n=365, f=7, box=(6, 15, 42, 32), sel=lambda c: lum(c) < 70, fill='inpaint', font='B9', fg=(8, 8, 8),
+         lines=[('집을 뒤져', 23, 19, 9, {'align': 'c', 'track': -2})], view=(0, 0, 64, 48)),
     # 신문 (毎朝新聞) — 짙은 글자, 미색 종이
     dict(n=375, f=0, box=(245, 99, 260, 189), fill='flat', font='GX', fg=(248, 248, 248),
          lines=[('잔해에서침략자?', 252, 100, 10, {'align': 'c', 'v': True, 'vgap': 1.2})], view=(60, 64, 300, 192), bgdark=True),
