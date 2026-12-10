@@ -273,6 +273,8 @@ if __name__ == '__main__':
     fnt = ImageFont.truetype(FONTS['G'], 16)
     for n, jobs in byn.items():
         d0 = bytes(S.load(n)); d = S.load(n); frames, P, px = S.parse(d); log = []
+        bk = jobs[0].get('bank', 0)                      # 12-10: 팔레트 뱅크(361 메모 = 뱅크 1, 게임 colr 0x1600)
+        if bk: P = P[256 * bk:256 * (bk + 1)]
         tot = sum(run_job(d, P, frames, j, log) for j in jobs)
         # 화소 구획 밖 변경 0 검사
         diff = np.nonzero(np.frombuffer(d0, np.uint8) != np.frombuffer(bytes(d), np.uint8))[0]

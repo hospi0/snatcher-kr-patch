@@ -56,6 +56,11 @@ JOBS = [
     # 소지품 메모 家を捜せ!?
     dict(n=362, f=5, box=(6, 15, 42, 32), sel=lambda c: lum(c) < 70, fill='inpaint', font='B9', fg=(8, 8, 8),
          lines=[('집을 뒤져', 23, 19, 9, {'align': 'c', 'track': -2})], view=(0, 0, 64, 48)),
+    # 12-10 하스피 스테이트(work/states/user_1210j): 실제 화면 메모 = 361 f5 (64×48 한 장, 팔레트 뱅크 1) — 조사 목록에 없던 묶음
+    dict(n=361, f=5, bank=1, box=(6, 15, 42, 32), sel=lambda c: lum(c) < 70, fill='inpaint', font='B9', fg=(8, 8, 8),
+         lines=[('집을 뒤져', 23, 19, 9, {'align': 'c', 'track': -2})], view=(0, 0, 64, 48)),
+    dict(n=366, f=2, box=(6, 15, 42, 32), sel=lambda c: lum(c) < 70, fill='inpaint', font='B9', fg=(8, 8, 8),
+         lines=[('집을 뒤져', 23, 19, 9, {'align': 'c', 'track': -2})], view=(0, 0, 64, 48)),
     # 같은 메모의 다른 묶음 사본(12-10 하스피 스샷 «분명히 한글화한거 아니냐» — 362 만 했었음): 363 f5·364 f15·365 f7
     dict(n=363, f=5, box=(6, 15, 42, 32), sel=lambda c: lum(c) < 70, fill='inpaint', font='B9', fg=(8, 8, 8),
          lines=[('집을 뒤져', 23, 19, 9, {'align': 'c', 'track': -2})], view=(0, 0, 64, 48)),
