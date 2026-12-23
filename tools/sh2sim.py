@@ -58,6 +58,11 @@ def run(mem, pc, regs=None, stop=0xDEAD0000, calls=None, limit=5_000_000):
         elif op & 0xF0FF == 0x402A: pr = r[nn]                          # lds Rm,PR(2026-10-25 마리카 자막)
         elif op & 0xF0FF == 0x002A: r[nn] = pr                          # sts PR,Rn
         elif op & 0xF0FF == 0x000A: r[nn] = mach
+        elif op & 0xF00F == 0x600F: r[nn] = s16(r[m]) & M32
+        elif op & 0xF00F == 0x600E: r[nn] = s8(r[m]) & M32
+        elif op & 0xF00F == 0x600D: r[nn] = r[m] & 0xFFFF
+        elif op & 0xF00F == 0x600C: r[nn] = r[m] & 0xFF
+        elif op & 0xF00F == 0x200F: macl = s16(r[nn]) * s16(r[m]) & M32       # muls.w (2026-12-23)
         elif op & 0xF0FF == 0x0002: r[nn] = (sr & ~1) | T                  # stc SR,Rn (12-10 A.BIN GFS 흉내)
         elif op & 0xF0FF == 0x400E: sr = r[nn]; T = sr & 1                 # ldc Rm,SR
         elif op & 0xF0FF == 0x4003: r[nn] = (r[nn] - 4) & M32; mem.w32(r[nn], (sr & ~1) | T)   # stc.l SR,@-Rn

@@ -258,6 +258,18 @@ def main():
         for name, rx in (('＠', r'＠.'), ('▽', '▽'), ('「」『』', '[「」『』]')):
             if re.findall(rx, jp) != re.findall(rx, ko): tokbad.append((n, i, name, jp, ko))
         res[i] = ko
+    # 12-23: 가우디 창(7)은 14칸 × 4줄 — 넘치면 대기 카운터를 덮어 «사용 종료»에서 멈춤 (tools/win7.py)
+    import win7
+    n7, o7 = win7.apply(res, jptxt)
+    if o7: sys.exit('⛔ 가우디 창 4줄 넘침 %d: %s' % (len(o7), ' / '.join(x[0] for x in o7)))
+    # 다른 창(20칸): 꽉 찬 20칸 줄은 엔진이 저절로 넘김 → 뒤 ￥ 를 빼야 빈 줄이 안 생김
+    n20 = 0; w7 = {i for i, w in win7.windows().items() if 7 in w}
+    for i in res:
+        if i in w7 or kind[i] == 'M' or i in inp: continue
+        ls = res[i].split('￥')
+        if any(cells(x) == 20 for x in ls[:-1]):
+            res[i] = ''.join(x + ('' if k == len(ls) - 1 or cells(x) == 20 else '￥') for k, x in enumerate(ls)); n20 += 1
+    print('가우디 창 14칸 조판 %d · 20칸 줄 뒤 줄바꿈 뺌 %d' % (n7, n20))
     with open(os.path.join(OUT, 'ko.tsv'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('id\tKO\n')
         for i in jptxt: f.write('%s\t%s\n' % (i, res[i]))
